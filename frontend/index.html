@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>IPs fuera de Chile</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><h1>IPs fuera de Chile</h1><button id="salir" hidden>Salir</button></header>
+
+<form id="entrada">
+  <label>Correo <input id="correo" type="email" autocomplete="username" required></label>
+  <label>Contraseña <input id="clave" type="password" autocomplete="current-password" required></label>
+  <button>Entrar</button>
+</form>
+
+<main id="principal" hidden>
+  <label for="texto">Pega aquí la tabla copiada desde Excel</label>
+  <textarea id="texto" spellcheck="false" autocomplete="off"></textarea>
+  <div class="barra"><button id="analizar">Analizar</button></div>
+</main>
+<p id="mensaje" role="status"></p>
+
+<section id="salida" hidden>
+  <div class="barra">
+    <label><input type="checkbox" id="chilenas"> Mostrar también las de Chile</label>
+    <button id="botar" disabled>Mover a la papelera</button>
+    <button id="copiar">Copiar para Excel</button>
+  </div>
+  <div class="tabla"><table>
+    <thead><tr><th><input type="checkbox" id="todas" aria-label="Seleccionar todas"></th><th>Root</th><th>IP</th><th>País</th><th></th></tr></thead>
+    <tbody id="filas"></tbody>
+  </table></div>
+</section>
+
+<section id="papelera" hidden>
+  <h2>Papelera (<span id="cantidad"></span>)</h2>
+  <div class="barra"><button id="vaciar">Vaciar papelera</button></div>
+  <div class="tabla"><table>
+    <thead><tr><th>Root</th><th>IP</th><th>País</th><th></th></tr></thead>
+    <tbody id="botadas"></tbody>
+  </table></div>
+</section>
+
+<footer><a href="https://db-ip.com" rel="noreferrer">IP Geolocation by DB-IP</a></footer>
+<script src="config.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

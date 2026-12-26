@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+backend/datos/*
+!backend/datos/.gitkeep
+backend/config.json
+backend/clave-desarrollo.txt

@@ -1,0 +1,11 @@
+[build]
+  publish = "frontend"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Cambiar api.tudominio.cl por la dirección real del backend (también en frontend/config.js).
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.tudominio.cl; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+    Strict-Transport-Security = "max-age=31536000"
