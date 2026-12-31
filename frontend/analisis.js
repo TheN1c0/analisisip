@@ -59,6 +59,13 @@ function clasificar(rango, buscarPais) {
   return [pais === PAIS_LOCAL ? "chile" : "fuera", pais];
 }
 
+// 7 a 9 dígitos, con o sin puntos, guion y dígito verificador.
+const ES_RUT = /^\d{1,3}\.?\d{3}\.?\d{3}-?[\dk]?$/i;
+// Filas que agregan las tablas dinámicas: "Total general", "Total 11111111", "11111111 Total".
+const ES_TOTAL = /^\s*(total\b|grand total\b|\S+ total\s*(\t|$))/i;
+// Una celda con un número corto es una cantidad, no un rut.
+const ES_CANTIDAD = /^\d{1,6}$/;
+
 function limpiar(texto) {
   const limpio = texto.replace(/^["'()<>[\]]+|["'()<>[\]]+$/g, "").replace(/\.+$/, "");
   return /^(\d+(?:\.\d+){3}):\d+$/.exec(limpio)?.[1] ?? limpio;
@@ -69,7 +76,7 @@ function limpiar(texto) {
  *
  * El rut puede venir en la misma fila que la IP o en una anterior: las IPs sin rut
  * pertenecen al último rut que apareció más arriba.
- * Toda fila con contenido aparece en el resultado, salvo el encabezado.
+ * Toda fila con contenido aparece en el resultado, salvo el encabezado, los totales y las cantidades.
  */
 export function analizar(texto, buscarPais) {
   const resultados = [];
@@ -83,7 +90,7 @@ export function analizar(texto, buscarPais) {
   };
 
   for (const linea of texto.split(/\r\n|\r|\n/)) {
-    if (!linea.trim()) continue;
+    if (!linea.trim() || ES_TOTAL.test(linea)) continue;
     const esEncabezado = primera && !/\d/.test(linea);
     primera = false;
 
@@ -98,12 +105,13 @@ export function analizar(texto, buscarPais) {
         else if (/^\d+(\.\d+){3}(\/\d+)?$/.test(limpio)) ips.push([limpio, "invalida", null]);
         else if (parte) resto.push(parte);
       }
-      if (resto.length) nombres.push(resto.join(" "));
+      const nombre = resto.join(" ");
+      if (nombre && !ES_CANTIDAD.test(nombre)) nombres.push(nombre);
     }
 
-    const rut = nombres.join(" · ");
+    const rut = nombres.find(nombre => ES_RUT.test(nombre)) ?? nombres.join(" · ");
     if (!ips.length) {
-      if (!esEncabezado) {
+      if (rut && !esEncabezado) {
         cerrarPendiente();
         actual = pendiente = rut;
       }

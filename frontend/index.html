@@ -11,18 +11,22 @@
 <h1>IPs fuera de Chile</h1>
 <p>Lo que pegues se procesa en este navegador: no se envía ni se guarda.</p>
 
+<main>
+<section class="panel">
 <label for="texto">Pega aquí los ruts e IPs copiados desde Excel</label>
 <textarea id="texto" spellcheck="false" autocomplete="off"></textarea>
 <div class="barra"><button id="analizar" disabled>Analizar</button> <button id="borrar">Borrar todo</button></div>
+</section>
 <p id="mensaje" role="status"></p>
 
-<section id="salida" hidden>
-  <div class="barra"><label><input type="checkbox" id="resto"> Mostrar también los demás (una sola IP: de Chile, privada, desconocida o mal escrita)</label></div>
-  <div class="tabla"><table>
+<section id="salida" class="panel" hidden>
+  <label class="opcion"><input type="checkbox" id="resto"> <span>Mostrar también los demás (una sola IP: de Chile, privada, desconocida o mal escrita)</span></label>
+  <table>
     <thead><tr><th>Rut (presiona para copiar)</th><th>Observación</th><th>IPs</th></tr></thead>
     <tbody id="filas"></tbody>
-  </table></div>
+  </table>
 </section>
+</main>
 
 <footer><a href="https://db-ip.com" rel="noreferrer">IP Geolocation by DB-IP</a>. <span id="fecha"></span></footer>
 <script type="module" src="pagina.js"></script>
