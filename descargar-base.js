@@ -13,7 +13,7 @@ for (const mes of meses) {
   if (respuesta.status === 404) continue;
   if (!respuesta.ok) throw new Error(`DB-IP respondió ${respuesta.status}`);
   const comprimida = new Uint8Array(await respuesta.arrayBuffer());
-  // Si la base viene dañada, falla aquí y Netlify conserva la versión publicada.
+  // Si la base viene dañada, falla aquí y se conserva la versión publicada.
   const base = new Paises(new Uint8Array(gunzipSync(comprimida)));
   if (base.buscar(0x08080808n, 4) !== "US") throw new Error("La base descargada no funciona.");
   await writeFile(new URL("frontend/paises.mmdb.gz", import.meta.url), comprimida);

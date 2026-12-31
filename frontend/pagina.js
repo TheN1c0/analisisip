@@ -25,7 +25,7 @@ async function cargarPaises() {
   }
   const vieja = Date.now() - paises.fecha > DIAS_VIGENCIA * 24 * 3600 * 1000;
   $("fecha").textContent = `Base del ${paises.fecha.toLocaleDateString("es-CL")}` +
-    (vieja ? ": está desactualizada, vuelve a publicar el sitio en Netlify." : ".");
+    (vieja ? ": está desactualizada, vuelve a publicar el sitio." : ".");
   $("analizar").disabled = false;
   decir("");
 }
