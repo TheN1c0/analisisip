@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node descargar-base.js",
+    "test": "node --test"
+  }
+}
